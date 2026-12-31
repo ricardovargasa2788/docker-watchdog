@@ -80,6 +80,7 @@ To remove it: `.\Install-DockerWatchdog.ps1 -Uninstall`
 
 ## Limitations
 
+- **This shared version has not been tested on a real PC yet.** It was adapted from the one I run at home. Start with `-DryRun`.
 - Docker Desktop and this task start when the user **signs in**. After a Windows restart, nothing comes back until then.
 - It assumes Docker Desktop's standard names and paths. You can change them in the configuration.
 - This version was adapted from the one the author runs on his own server. Test it with `-DryRun` before trusting it with repairs.
