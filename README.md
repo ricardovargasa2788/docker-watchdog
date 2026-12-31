@@ -52,7 +52,7 @@ También registra memoria, disco y consumo por contenedor, para ver qué pasó a
 
 ## Instalación
 
-1. Descargue la [última versión](https://github.com/ricardovargasa2788/docker-watchdog/releases/latest/download/docker-watchdog.zip), y descomprímalo.
+1. Descargue la [última versión](https://github.com/ricardovargasa2788/docker-watchdog/archive/refs/heads/main.zip), y descomprímalo.
 2. Abra PowerShell **como administrador** en esa carpeta.
 3. Instale:
 

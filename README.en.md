@@ -46,7 +46,7 @@ Your services come back on their own, and you keep evidence to find the cause.
 
 ## Install
 
-1. Download the [latest version](https://github.com/ricardovargasa2788/docker-watchdog/releases/latest/download/docker-watchdog.zip), then extract it.
+1. Download the [latest version](https://github.com/ricardovargasa2788/docker-watchdog/archive/refs/heads/main.zip), then extract it.
 2. Open PowerShell **as administrator** in that folder.
 3. Install:
 
