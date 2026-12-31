@@ -1,0 +1,21 @@
+# Copiar a %UserProfile%\.wslconfig  (aplica a TODA la VM de WSL2, incluida docker-desktop)
+# Con el backend WSL2, los límites de CPU/RAM de Docker Desktop se definen AQUÍ, no en su UI.
+# Aplicar:  wsl --shutdown   y volver a abrir Docker Desktop.
+#
+# Ajusta a tu RAM real. Referencia para un host de 32 GB que además corre otros programas:
+#   memory=12GB, processors = núcleos lógicos - 2. Para 16 GB: memory=6GB.
+
+[wsl2]
+memory=12GB
+processors=6
+# Swap pequeño a propósito: con swap grande la VM no muere, se arrastra (CPU y disco altos de
+# VmmemWSL, engine sin responder). Con poco swap el OOM-killer mata al contenedor culpable,
+# su restart policy lo levanta y el resto sigue vivo. Combínalo con límites por contenedor.
+swap=2GB
+
+[experimental]
+# dropCache: libera el page cache de Linux hacia Windows cuando la VM está ociosa.
+# Se prefiere sobre 'gradual', que según Microsoft requiere cambios de cgroups.
+autoMemoryReclaim=dropCache
+# Solo afecta a VHDX creados después de activarlo.
+sparseVhd=true

@@ -1,0 +1,95 @@
+# DockerWatchdog
+
+Vigila Docker Desktop en Windows y lo recupera cuando se cuelga. Antes de reiniciar nada, guarda evidencia para encontrar la causa.
+
+**Español** · [English](README.en.md)
+
+## El problema
+
+A veces Docker Desktop muestra los contenedores en verde, pero el motor ya no responde. En un equipo encendido 24/7 nadie lo nota hasta que un servicio falla.
+
+## Qué hace
+
+Cada 60 segundos consulta el motor de Docker. Tras 3 fallas seguidas guarda un diagnóstico y escala solo lo necesario:
+
+| Nivel | Acción | Cuándo |
+| --- | --- | --- |
+| 0 | Reinicia un contenedor | El motor está bien, pero ese contenedor falla |
+| 1 | Reinicia Docker Desktop | El motor no responde y la VM de WSL sí |
+| 2 | `wsl --shutdown` y arranca Docker | La VM no responde o el nivel 1 no bastó |
+| 3 | Reinicia Windows | Lo anterior no bastó. **Viene apagado** |
+
+También registra memoria, disco y consumo por contenedor, para ver qué pasó antes de la falla.
+
+## Protecciones
+
+- El nivel 3 solo funciona con `AllowReboot = $true`, con un máximo de 2 reinicios cada 24 horas.
+- Deja al menos 10 minutos entre reparaciones.
+- `-DryRun` registra lo que haría, sin hacerlo.
+- Se pausa creando el archivo `C:\ProgramData\DockerWatchdog\PAUSE`.
+- Sus archivos quedan en una carpeta que solo un administrador puede modificar, porque la tarea corre con permisos elevados.
+
+## Requisitos
+
+- Windows con Docker Desktop sobre WSL2.
+- Windows PowerShell 5.1 (viene con Windows).
+- Una cuenta de administrador.
+- Docker Desktop 4.37 o posterior, recomendado. En versiones anteriores, el programa cierra los procesos a la fuerza.
+
+## Instalación
+
+1. Descargue el repositorio: **Code** → **Download ZIP**, y descomprímalo.
+2. Abra PowerShell **como administrador** en esa carpeta.
+3. Instale:
+
+   ```powershell
+   Set-ExecutionPolicy -Scope Process Bypass
+   Unblock-File .\*.ps1
+   .\Install-DockerWatchdog.ps1
+   ```
+
+4. Indique sus contenedores en la configuración:
+
+   ```powershell
+   notepad C:\ProgramData\DockerWatchdog\bin\watchdog.config.psd1
+   ```
+
+5. Pruebe sin cambiar nada:
+
+   ```powershell
+   & C:\ProgramData\DockerWatchdog\bin\DockerWatchdog.ps1 -Once -DryRun
+   ```
+
+6. Actívelo:
+
+   ```powershell
+   Start-ScheduledTask -TaskName DockerWatchdog
+   ```
+
+## Uso
+
+```powershell
+$dw = 'C:\ProgramData\DockerWatchdog\bin\DockerWatchdog.ps1'
+& $dw -CollectDiagnostics       # guardar evidencia ahora
+& $dw -Report -ReportDays 14    # resumen de los últimos 14 días
+```
+
+Para entender un diagnóstico y corregir la causa, vea [docs/diagnostico.md](docs/diagnostico.md).
+
+Para quitarlo: `.\Install-DockerWatchdog.ps1 -Uninstall`
+
+## Limitaciones
+
+- Docker Desktop y esta tarea arrancan cuando el usuario **inicia sesión**. Tras un reinicio de Windows, nada vuelve hasta entonces.
+- Asume los nombres y rutas normales de Docker Desktop. Se cambian en la configuración.
+- Esta versión se adaptó de la que usa el autor en su servidor. Pruébela con `-DryRun` antes de confiarle reparaciones.
+
+## Ayuda y seguridad
+
+- ¿Un error o una idea? Abra un [issue](../../issues).
+- Los diagnósticos pueden incluir registros de sus contenedores. **Revíselos antes de compartirlos.**
+- Para reportar una vulnerabilidad, vea [SECURITY.md](SECURITY.md).
+
+Los mensajes del programa y los comentarios del código están en español.
+
+Hecho con ayuda de Claude (Anthropic). Licencia [MIT](LICENSE).

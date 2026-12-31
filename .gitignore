@@ -1,0 +1,8 @@
+# Datos que genera el programa: pueden contener nombres, rutas y registros de su equipo
+logs/
+incidents/
+metrics/
+state*.json
+*.log
+*.zip
+watchdog.config.local.psd1
