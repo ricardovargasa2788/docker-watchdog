@@ -52,7 +52,7 @@ También registra memoria, disco y consumo por contenedor, para ver qué pasó a
 
 ## Instalación
 
-1. Descargue el repositorio: **Code** → **Download ZIP**, y descomprímalo.
+1. Descargue la [última versión](https://github.com/ricardovargasa2788/docker-watchdog/releases/latest/download/docker-watchdog.zip), y descomprímalo.
 2. Abra PowerShell **como administrador** en esa carpeta.
 3. Instale:
 
@@ -105,5 +105,7 @@ Para quitarlo: `.\Install-DockerWatchdog.ps1 -Uninstall`
 - Para reportar una vulnerabilidad, vea [SECURITY.md](SECURITY.md).
 
 Los mensajes del programa y los comentarios del código están en español.
+
+Vea qué cambió en cada versión en [CHANGELOG.md](CHANGELOG.md).
 
 Hecho con ayuda de Claude (Anthropic). Licencia [MIT](LICENSE).
