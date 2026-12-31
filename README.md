@@ -21,6 +21,20 @@ Cada 60 segundos consulta el motor de Docker. Tras 3 fallas seguidas guarda un d
 
 También registra memoria, disco y consumo por contenedor, para ver qué pasó antes de la falla.
 
+## Así se ve
+
+![Docker se cuelga de madrugada y el programa lo recupera](imagenes/recuperacion.gif)
+
+*Es la salida real del programa con datos inventados.* Docker deja de responder a las 3:11; tras 3 fallas guarda un diagnóstico, reinicia Docker Desktop y todo vuelve.
+
+## Qué gana
+
+- Sus servicios vuelven solos, aunque se caigan de madrugada.
+- Queda evidencia para encontrar la causa, no solo un reinicio.
+- Puede recibir el aviso en Discord o ntfy.
+
+**Qué esperar:** corre en segundo plano, sin ventanas. Lo que hace queda en `C:\ProgramData\DockerWatchdog\logs`.
+
 ## Protecciones
 
 - El nivel 3 solo funciona con `AllowReboot = $true`, con un máximo de 2 reinicios cada 24 horas.

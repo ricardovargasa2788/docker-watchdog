@@ -21,6 +21,14 @@ It checks the Docker engine every 60 seconds. After 3 failures in a row it saves
 
 It also records memory, disk and per-container usage, so you can see what led up to a failure.
 
+## What it looks like
+
+![Docker hangs overnight and the program recovers it](imagenes/recuperacion.gif)
+
+*Real program output with made-up data. Messages are in Spanish.*
+
+Your services come back on their own, and you keep evidence to find the cause.
+
 ## Safeguards
 
 - Level 3 only works with `AllowReboot = $true`, with at most 2 restarts every 24 hours.
